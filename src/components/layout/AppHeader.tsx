@@ -17,6 +17,8 @@ import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { SidebarTrigger } from '@/components/ui/sidebar'
 import { useStudio } from '@/store/studioStore'
+import { t } from '@/i18n'
+import { LanguageMenu, LanguageSwitch } from '@/components/common/LanguageSwitch'
 
 export function AppHeader() {
   const { recipe, randomizeRecipe, safeMode, toggleSafeMode } = useStudio()
@@ -52,10 +54,10 @@ export function AppHeader() {
               {i > 0 && <BreadcrumbSeparator />}
               <BreadcrumbItem className="min-w-0">
                 {i === crumbs.length - 1 ? (
-                  <BreadcrumbPage className="truncate">{c.title}</BreadcrumbPage>
+                  <BreadcrumbPage className="truncate">{t(c.title)}</BreadcrumbPage>
                 ) : (
                   <BreadcrumbLink asChild>
-                    <Link to={c.path}>{c.title}</Link>
+                    <Link to={c.path}>{t(c.title)}</Link>
                   </BreadcrumbLink>
                 )}
               </BreadcrumbItem>
@@ -69,7 +71,7 @@ export function AppHeader() {
           variant={safeMode ? 'outline' : 'secondary'}
           size="sm"
           onClick={toggleSafeMode}
-          title={safeMode ? '当前已开启安全模式（已隐藏 18+ 敏感内容），点击可解锁完整图库' : '当前已显示 18+ 完整图库，点击可切回安全模式'}
+          title={safeMode ? t('当前已开启安全模式（已隐藏 18+ 敏感内容），点击可解锁完整图库') : t('当前已显示 18+ 完整图库，点击可切回安全模式')}
           className={
             safeMode
               ? 'border-emerald-500/30 bg-emerald-500/5 text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-400'
@@ -77,12 +79,12 @@ export function AppHeader() {
           }
         >
           <ShieldCheckIcon className="size-3.5" />
-          <span className="hidden @2xl/header:inline">{safeMode ? '安全模式 (SFW)' : '18+ 完整模式'}</span>
+          <span className="hidden @2xl/header:inline">{safeMode ? t('安全模式 (SFW)') : t('18+ 完整模式')}</span>
           <span className="@2xl/header:hidden">{safeMode ? 'SFW' : '18+'}</span>
         </Button>
         <Button variant="outline" size="sm" onClick={handleRandom} className="hidden @3xl/header:inline-flex">
           <DicesIcon className="size-3.5" />
-          随机捏人
+          {t('随机捏人')}
         </Button>
         <Button size="sm" asChild>
           <Link to="/studio" aria-label={`创作间，已选 ${selectedCount} 项参考图`}>
@@ -96,6 +98,8 @@ export function AppHeader() {
           </Link>
         </Button>
         <MotionToggle className="header-motion-toggle" />
+        <LanguageSwitch className="hidden @3xl/header:flex" />
+        <LanguageMenu className="@3xl/header:hidden" />
         <ThemeToggle />
       </div>
     </header>

@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/sidebar'
 import { useStudio } from '@/store/studioStore'
 import { activeNavTo, navGroups } from './nav'
+import { t } from '@/i18n'
 
 export function AppSidebar() {
   const pathname = useLocation({ select: (l) => l.pathname })
@@ -47,14 +48,14 @@ export function AppSidebar() {
       <SidebarContent>
         {navGroups.map((group) => (
           <SidebarGroup key={group.label}>
-            <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
+            <SidebarGroupLabel>{t(group.label)}</SidebarGroupLabel>
             <SidebarMenu>
               {group.items.map((item) => (
                 <SidebarMenuItem key={item.to}>
-                  <SidebarMenuButton asChild isActive={item.to === active} tooltip={item.title}>
+                  <SidebarMenuButton asChild isActive={item.to === active} tooltip={t(item.title)}>
                     <Link to={item.to}>
                       <item.icon />
-                      <span className="flex-1 truncate">{item.title}</span>
+                      <span className="flex-1 truncate">{t(item.title)}</span>
                       {item.badge && (
                         <Badge variant="secondary" className="ml-auto h-5 px-1.5 text-xs font-medium">
                           {item.badge}
